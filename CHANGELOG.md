@@ -1,3 +1,13 @@
+## [0.4.0-dev.7](https://github.com/hajs110208/morphe-patches/compare/v0.4.0-dev.6...v0.4.0-dev.7) (2026-12-13)
+
+### 🐛 Bug Fixes
+
+* gradlew permission ([967255c](https://github.com/hajs110208/morphe-patches/commit/967255c9b1afeb3a95b33192150b59d94e03fa3b))
+
+### ✨ New Features
+
+* New app: com.ltlk ([ae6b327](https://github.com/hajs110208/morphe-patches/commit/ae6b327b94b35c5bfba5609f89d075bc654b1091))
+
 ## [0.4.0-dev.6](https://github.com/hajs110208/morphe-patches/compare/v0.4.0-dev.5...v0.4.0-dev.6) (2026-10-31)
 
 ### 🐛 Bug Fixes

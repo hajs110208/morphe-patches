@@ -35,7 +35,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v0.4.0-dev.6](https://github.com/hajs110208/morphe-patches/releases/tag/v0.4.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;7 patches total
+> **[v0.4.0-dev.7](https://github.com/hajs110208/morphe-patches/releases/tag/v0.4.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;12 patches total
 <details open>
 <summary>📦 Minecraft&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -49,6 +49,20 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Change app icon](#change-app-icon) | Replaces the app icon shown in the launcher into the patch logo. You can set a custom icon if you want other icons. | • Custom icon |
 | [Foreground service](#foreground-service) | Keeps game running in the background. |  |
 | [Remove music](#remove-music) | Removes music files. This reduces app size. |  |
+
+</details>
+
+<details open>
+<summary>📦 슈퍼로찌&nbsp;&nbsp;•&nbsp;&nbsp;5 patches</summary>
+<br>
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [Fast animation](#fast-animation) | Replaces the reward box lottie animations (open / float) with ones that finish instantly. |  |
+| [Hide box making text](#hide-box-making-text) | Hides the "상자 만드는 중" text that is shown every few boxes. The touch-lock overlay is kept so the box flow behaves as before. |  |
+| [Remove ads](#remove-ads) | Removes the ending screen banner / medium ads, ad boxes and the reward ad requirement. |  |
+| [Remove license check](#remove-license-check) | Removes the Play Integrity based pairip license check done on app start. |  |
+| [Remove package detection](#remove-package-detection) | Stops the app from detecting installed auto clicker / macro apps. |  |
 
 </details>
 
