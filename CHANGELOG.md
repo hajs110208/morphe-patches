@@ -1,3 +1,9 @@
+## [0.4.0-dev.11](https://github.com/hajs110208/morphe-patches/compare/v0.4.0-dev.10...v0.4.0-dev.11) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* GmsCore Google sign-in and Play Services check ([9746044](https://github.com/hajs110208/morphe-patches/commit/974604432a3134c29e4e2827db2b048a77ea9059))
+
 ## [0.4.0-dev.10](https://github.com/hajs110208/morphe-patches/compare/v0.4.0-dev.9...v0.4.0-dev.10) (2026-12-14)
 
 ### 🐛 Bug Fixes

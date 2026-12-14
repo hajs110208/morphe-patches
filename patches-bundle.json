@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-14T03:48:20",
-  "description": "## [0.4.0-dev.10](https://github.com/hajs110208/morphe-patches/compare/v0.4.0-dev.9...v0.4.0-dev.10) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* read GmsCore signature from original APK ([0bcd5af](https://github.com/hajs110208/morphe-patches/commit/0bcd5af0b0aee79a57972df5c77ac1df05a91fab))",
-  "download_url": "https://github.com/hajs110208/morphe-patches/releases/download/v0.4.0-dev.10/patches-0.4.0-dev.10.mpp",
+  "created_at": "2026-12-14T06:05:35",
+  "description": "## [0.4.0-dev.11](https://github.com/hajs110208/morphe-patches/compare/v0.4.0-dev.10...v0.4.0-dev.11) (2026-12-14)\n\n### 🐛 Bug Fixes\n\n* GmsCore Google sign-in and Play Services check ([9746044](https://github.com/hajs110208/morphe-patches/commit/974604432a3134c29e4e2827db2b048a77ea9059))",
+  "download_url": "https://github.com/hajs110208/morphe-patches/releases/download/v0.4.0-dev.11/patches-0.4.0-dev.11.mpp",
   "signature_download_url": "",
-  "version": "0.4.0-dev.10"
+  "version": "0.4.0-dev.11"
 }
