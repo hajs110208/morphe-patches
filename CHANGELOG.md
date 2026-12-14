@@ -1,3 +1,9 @@
+## [0.4.0-dev.9](https://github.com/hajs110208/morphe-patches/compare/v0.4.0-dev.8...v0.4.0-dev.9) (2026-12-14)
+
+### ✨ New Features
+
+* add original app spoofing patch ([a555f88](https://github.com/hajs110208/morphe-patches/commit/a555f885bb933c28aacd34097061b9d7ea41b0e8))
+
 ## [0.4.0-dev.8](https://github.com/hajs110208/morphe-patches/compare/v0.4.0-dev.7...v0.4.0-dev.8) (2026-12-14)
 
 ### ✨ New Features
