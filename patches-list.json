@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "0.4.0-dev.9",
+  "version": "0.4.0-dev.10",
   "patches": [
     {
       "name": "Add documents provider",
@@ -258,19 +258,7 @@
         "ResourcePatch"
       ],
       "compatiblePackages": null,
-      "options": [
-        {
-          "key": "originalSignature",
-          "title": "Original signature",
-          "description": "SHA-1 of the certificate of the original app. By default it is read from the patched APK. Set it if the APK was already modified or re-signed.",
-          "required": true,
-          "type": "kotlin.String",
-          "default": "Auto",
-          "values": {
-            "Auto": "Auto"
-          }
-        }
-      ]
+      "options": []
     },
     {
       "name": "Hide box making text",

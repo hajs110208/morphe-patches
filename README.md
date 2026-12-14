@@ -35,7 +35,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v0.4.0-dev.9](https://github.com/hajs110208/morphe-patches/releases/tag/v0.4.0-dev.9)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;14 patches total
+> **[v0.4.0-dev.10](https://github.com/hajs110208/morphe-patches/releases/tag/v0.4.0-dev.10)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;14 patches total
 <details open>
 <summary>📦 Minecraft&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -72,7 +72,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
-| [GmsCore support](#gmscore-support) | Allows the app to use MicroG-RE instead of Google Play Services, so Google services can keep working with the re-signed app. Requires MicroG-RE to be installed. Does not work with all apps. | • Original signature |
+| [GmsCore support](#gmscore-support) | Allows the app to use MicroG-RE instead of Google Play Services, so Google services can keep working with the re-signed app. Requires MicroG-RE to be installed. Does not work with all apps. |  |
 | [Spoof original signature and checksum](#spoof-original-signature-and-checksum) | Makes the app see the signature and APK file it had before patching. Does not defeat native or server side integrity checks. | • Spoof checksum<br>• Original APK |
 
 </details>

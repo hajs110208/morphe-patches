@@ -1,3 +1,9 @@
+## [0.4.0-dev.10](https://github.com/hajs110208/morphe-patches/compare/v0.4.0-dev.9...v0.4.0-dev.10) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* read GmsCore signature from original APK ([0bcd5af](https://github.com/hajs110208/morphe-patches/commit/0bcd5af0b0aee79a57972df5c77ac1df05a91fab))
+
 ## [0.4.0-dev.9](https://github.com/hajs110208/morphe-patches/compare/v0.4.0-dev.8...v0.4.0-dev.9) (2026-12-14)
 
 ### ✨ New Features
