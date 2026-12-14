@@ -1,3 +1,9 @@
+## [0.4.0-dev.12](https://github.com/hajs110208/morphe-patches/compare/v0.4.0-dev.11...v0.4.0-dev.12) (2026-12-14)
+
+### 🐛 Bug Fixes
+
+* **ltlk:** move GmsCore support and signature spoofing to the ltlk patches ([1e4cc8d](https://github.com/hajs110208/morphe-patches/commit/1e4cc8d9142c8580e7be2440b29da1ff563c995b))
+
 ## [0.4.0-dev.11](https://github.com/hajs110208/morphe-patches/compare/v0.4.0-dev.10...v0.4.0-dev.11) (2026-12-14)
 
 ### 🐛 Bug Fixes

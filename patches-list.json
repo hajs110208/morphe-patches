@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "0.4.0-dev.11",
+  "version": "0.4.0-dev.12",
   "patches": [
     {
       "name": "Add documents provider",
@@ -251,13 +251,31 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Allows the app to use MicroG-RE instead of Google Play Services, so Google services can keep working with the re-signed app. Requires MicroG-RE to be installed. Does not work with all apps.",
+      "description": "Allows the app to use MicroG-RE instead of Google Play Services, so Google services can keep working with the re-signed app. Requires MicroG-RE to be installed.",
       "default": false,
       "category": null,
       "dependencies": [
         "ResourcePatch"
       ],
-      "compatiblePackages": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.ltlk",
+          "name": "슈퍼로찌",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
       "options": []
     },
     {
@@ -407,7 +425,25 @@
       "dependencies": [
         "ResourcePatch"
       ],
-      "compatiblePackages": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.ltlk",
+          "name": "슈퍼로찌",
+          "description": null,
+          "apkFileType": null,
+          "appIconColor": null,
+          "signatures": null,
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
       "options": [
         {
           "key": "spoofChecksum",
