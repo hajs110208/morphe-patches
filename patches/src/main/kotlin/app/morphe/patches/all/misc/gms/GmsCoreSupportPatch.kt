@@ -33,6 +33,15 @@ private const val VENDOR = "app.revanced"
 private const val GMS_CORE_PACKAGE_NAME = "$VENDOR.android.gms"
 private const val AUTO = "Auto"
 
+/**
+ * MicroG-RE and the other MicroG variants the app may need to see.
+ */
+private val MICROG_PACKAGE_NAMES = listOf(
+    GMS_CORE_PACKAGE_NAME,
+    "com.mgoogle.android.gms",
+    "org.microg.gms",
+)
+
 private val SHA1_REGEX = Regex("^[0-9a-f]{40}$")
 
 private fun String.toVendor() = replaceFirst("com.google", VENDOR)
@@ -107,6 +116,13 @@ private val gmsCoreManifestPatch = resourcePatch {
                     val value = attribute.nodeValue
                     attribute.nodeValue = if (value.startsWith("com.google.android.c2dm")) {
                         value.toVendor()
+                    } else if (attribute.nodeName == "android:authorities" && element.tagName == "provider" &&
+                        (element.parentNode as? Element)?.tagName == "queries"
+                    ) {
+                        // Providers the app looks up, not the ones it declares itself.
+                        value.split(";").joinToString(";") {
+                            if (it in GmsCoreConstants.AUTHORITIES) it.toVendor() else it
+                        }
                     } else if (attribute.nodeName == "android:name") {
                         // Only exact matches, so meta-data such as com.google.android.gms.version is kept.
                         stringReplacements[value].takeIf { element.tagName != "meta-data" } ?: value
@@ -136,11 +152,19 @@ private val gmsCoreManifestPatch = resourcePatch {
                 .firstOrNull { it.tagName == "queries" }
                 ?: document.createElement("queries").also { manifest.appendChild(it) }
 
-            queries.appendChild(
-                document.createElement("package").apply {
-                    setAttribute("android:name", GMS_CORE_PACKAGE_NAME)
-                }
-            )
+            val visiblePackages = (0 until queries.childNodes.length)
+                .mapNotNull { queries.childNodes.item(it) as? Element }
+                .filter { it.tagName == "package" }
+                .map { it.getAttribute("android:name") }
+                .toSet()
+
+            (MICROG_PACKAGE_NAMES - visiblePackages).forEach { microG ->
+                queries.appendChild(
+                    document.createElement("package").apply {
+                        setAttribute("android:name", microG)
+                    }
+                )
+            }
         }
     }
 }
