@@ -1,3 +1,9 @@
+## [0.4.0-dev.13](https://github.com/hajs110208/morphe-patches/compare/v0.4.0-dev.12...v0.4.0-dev.13) (2026-12-14)
+
+### ✨ New Features
+
+* Changed patch bundle name ([53bcfde](https://github.com/hajs110208/morphe-patches/commit/53bcfded5c5f0d6423164c5501cead7004a5fcef))
+
 ## [0.4.0-dev.12](https://github.com/hajs110208/morphe-patches/compare/v0.4.0-dev.11...v0.4.0-dev.12) (2026-12-14)
 
 ### 🐛 Bug Fixes
