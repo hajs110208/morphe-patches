@@ -1,11 +1,11 @@
 package app.morphe.patches.all.misc.spoof
 
 import app.morphe.patcher.Fingerprint
-import app.morphe.patcher.apk.ApkSignatureScheme
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Option
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.patch.ResourcePatchContext
+import app.morphe.patches.all.misc.inputApk
+import app.morphe.patches.all.misc.originalCertificate
 import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
@@ -24,9 +24,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import org.w3c.dom.Element
 import java.io.File
-import java.security.cert.CertificateFactory
 import java.util.Base64
-import java.util.zip.ZipFile
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/all/spoof/SpoofOriginalApp;"
 private const val APPLICATION_CLASS = "app.morphe.extension.all.spoof.SpoofApplication"
@@ -48,36 +46,12 @@ private lateinit var originalApkOption: Option<String>
 private lateinit var certificate: String
 private var applicationType: String? = null
 
-/**
- * The patcher does not expose the input APK, so it is read with reflection.
- */
-private fun ResourcePatchContext.inputApk(): File? = runCatching {
-    fun Any.read(name: String) = javaClass.getDeclaredField(name).also { it.isAccessible = true }.get(this)!!
-
-    read("config").read("apkFile") as File
-}.getOrNull()
-
-/** For APKs that are only signed with the V1 (JAR) scheme. */
-private fun File.v1Certificate(): ByteArray? = ZipFile(this).use { zip ->
-    val entry = zip.entries().asSequence().firstOrNull {
-        it.name.matches(Regex("META-INF/[^/]+\\.(RSA|DSA|EC)"))
-    } ?: return null
-
-    zip.getInputStream(entry).use {
-        CertificateFactory.getInstance("X.509").generateCertificates(it).firstOrNull()?.encoded
-    }
-}
-
 private val spoofResourcePatch = resourcePatch {
     execute {
         val apk = originalApkOption.value!!.let { if (it == AUTO) inputApk() else File(it) }
             ?.takeIf { it.isFile }
 
-        val encoded = listOf(ApkSignatureScheme.V2, ApkSignatureScheme.V3, ApkSignatureScheme.V31)
-            .firstNotNullOfOrNull { packageMetadata.signingCertificates[it]?.firstOrNull() }
-            ?.encoded
-            ?: apk?.v1Certificate()
-            ?: throw PatchException("Could not read the signature of the app. Patch the original, signed APK.")
+        val encoded = originalCertificate(apk)
 
         certificate = Base64.getEncoder().encodeToString(encoded)
 

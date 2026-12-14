@@ -10,15 +10,12 @@
 
 package app.morphe.patches.all.misc.gms
 
-import app.morphe.patcher.PackageMetadata
-import app.morphe.patcher.apk.ApkSignatureScheme
+import app.morphe.patches.all.misc.originalCertificate
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.Option
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
-import app.morphe.patcher.patch.stringOption
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -31,7 +28,6 @@ import java.security.MessageDigest
  */
 private const val VENDOR = "app.revanced"
 private const val GMS_CORE_PACKAGE_NAME = "$VENDOR.android.gms"
-private const val AUTO = "Auto"
 
 /**
  * MicroG-RE and the other MicroG variants the app may need to see.
@@ -41,8 +37,6 @@ private val MICROG_PACKAGE_NAMES = listOf(
     "com.mgoogle.android.gms",
     "org.microg.gms",
 )
-
-private val SHA1_REGEX = Regex("^[0-9a-f]{40}$")
 
 private fun String.toVendor() = replaceFirst("com.google", VENDOR)
 
@@ -73,32 +67,12 @@ private fun Method.hasReplaceableString() = implementation?.instructions?.any {
     string != null && replacementFor(string) != null
 } == true
 
-/**
- * @return The SHA-1 of the certificate the original app is signed with, as lower case hex.
- */
-private fun PackageMetadata.originalSignature(): String {
-    // V2 comes first, because it holds the original certificate if the signing key was rotated.
-    val certificate = listOf(ApkSignatureScheme.V2, ApkSignatureScheme.V3, ApkSignatureScheme.V31)
-        .firstNotNullOfOrNull { signingCertificates[it]?.firstOrNull() }
-        ?: throw PatchException(
-            "Could not read the signature of the app. Set the \"Original signature\" option " +
-                    "to the SHA-1 of the certificate of the original app."
-        )
-
-    return MessageDigest.getInstance("SHA-1")
-        .digest(certificate.encoded)
-        .joinToString("") { "%02x".format(it) }
-}
-
-// Set by the public patch, so the option is shown to the user.
-private lateinit var signatureOption: Option<String>
-
 private val gmsCoreManifestPatch = resourcePatch {
     execute {
         val packageName = packageMetadata.packageName
-        val signature = signatureOption.value!!.let {
-            if (it == AUTO) packageMetadata.originalSignature() else it.replace(":", "").lowercase()
-        }
+        val signature = MessageDigest.getInstance("SHA-1")
+            .digest(originalCertificate())
+            .joinToString("") { "%02x".format(it) }
 
         document("AndroidManifest.xml").use { document ->
             val manifest = document.documentElement
@@ -177,18 +151,6 @@ val gmsCoreSupportPatch = bytecodePatch(
             "Does not work with all apps.",
     default = false,
 ) {
-    signatureOption = stringOption(
-        key = "originalSignature",
-        default = AUTO,
-        values = mapOf(AUTO to AUTO),
-        title = "Original signature",
-        description = "SHA-1 of the certificate of the original app. By default it is read from " +
-                "the patched APK. Set it if the APK was already modified or re-signed.",
-        required = true,
-    ) {
-        it == AUTO || it!!.replace(":", "").lowercase().matches(SHA1_REGEX)
-    }
-
     dependsOn(gmsCoreManifestPatch)
 
     execute {
