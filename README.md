@@ -35,7 +35,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v0.4.0-dev.7](https://github.com/hajs110208/morphe-patches/releases/tag/v0.4.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;12 patches total
+> **[v0.4.0-dev.8](https://github.com/hajs110208/morphe-patches/releases/tag/v0.4.0-dev.8)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;13 patches total
 <details open>
 <summary>📦 Minecraft&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -63,6 +63,16 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Remove ads](#remove-ads) | Removes the ending screen banner / medium ads, ad boxes and the reward ad requirement. |  |
 | [Remove license check](#remove-license-check) | Removes the Play Integrity based pairip license check done on app start. |  |
 | [Remove package detection](#remove-package-detection) | Stops the app from detecting installed auto clicker / macro apps. |  |
+
+</details>
+
+<details open>
+<summary>🌐 Universal&nbsp;&nbsp;•&nbsp;&nbsp;1 patch</summary>
+<br>
+
+| 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
+|----------|----------------|-----------|
+| [GmsCore support](#gmscore-support) | Allows the app to use MicroG-RE instead of Google Play Services, so Google services can keep working with the re-signed app. Requires MicroG-RE to be installed. Does not work with all apps. | • Original signature |
 
 </details>
 

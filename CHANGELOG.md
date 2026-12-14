@@ -1,3 +1,9 @@
+## [0.4.0-dev.8](https://github.com/hajs110208/morphe-patches/compare/v0.4.0-dev.7...v0.4.0-dev.8) (2026-12-14)
+
+### ✨ New Features
+
+* Add universal GmsCore support patch ([ccaa9a7](https://github.com/hajs110208/morphe-patches/commit/ccaa9a7d26543568a1c1c268a0f3e20ede76032f))
+
 ## [0.4.0-dev.7](https://github.com/hajs110208/morphe-patches/compare/v0.4.0-dev.6...v0.4.0-dev.7) (2026-12-13)
 
 ### 🐛 Bug Fixes
