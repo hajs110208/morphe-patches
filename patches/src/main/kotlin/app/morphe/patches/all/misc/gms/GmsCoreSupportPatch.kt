@@ -16,12 +16,14 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Element
 import java.security.MessageDigest
+import java.util.logging.Logger
 
 /**
  * Vendor id of MicroG-RE.
@@ -40,9 +42,17 @@ private val MICROG_PACKAGE_NAMES = listOf(
 
 private fun String.toVendor() = replaceFirst("com.google", VENDOR)
 
+/**
+ * Credential type of "Sign in with Google" through Credential Manager. MicroG-RE only answers
+ * requests of the renamed type. The keys inside the request and response keep their names.
+ */
+private const val GOOGLE_ID_TOKEN_CREDENTIAL =
+    "com.google.android.libraries.identity.googleid.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL"
+
 private val stringReplacements: Map<String, String> = buildMap {
     put("com.google", VENDOR)
     put("com.google.android.gms", GMS_CORE_PACKAGE_NAME)
+    put(GOOGLE_ID_TOKEN_CREDENTIAL, GOOGLE_ID_TOKEN_CREDENTIAL.toVendor())
 
     with(GmsCoreConstants) {
         (PERMISSIONS + ACTIONS + AUTHORITIES).forEach { put(it, it.toVendor()) }
@@ -66,6 +76,32 @@ private fun Method.hasReplaceableString() = implementation?.instructions?.any {
     val string = ((it as? ReferenceInstruction)?.reference as? StringReference)?.string
     string != null && replacementFor(string) != null
 } == true
+
+/**
+ * Log messages of the Play Services availability check. Unlike the helpers it may or may not have
+ * inlined, the check itself always keeps some of these, even when its names are obfuscated.
+ */
+private val AVAILABILITY_CHECK_MESSAGES = listOf(
+    "requires Google Play services",
+    "requires the Google Play Store",
+    "requires Google Play Store",
+    "Google Play services out of date",
+    "Google Play services signature invalid",
+)
+
+private fun Method.isAvailabilityCheck(): Boolean {
+    if (!AccessFlags.STATIC.isSet(accessFlags) || returnType != "I") return false
+
+    val parameters = parameterTypes.map { it.toString() }
+    if (parameters != listOf("Landroid/content/Context;") &&
+        parameters != listOf("Landroid/content/Context;", "I")
+    ) return false
+
+    return implementation?.instructions?.any { instruction ->
+        val string = ((instruction as? ReferenceInstruction)?.reference as? StringReference)?.string
+        string != null && AVAILABILITY_CHECK_MESSAGES.any { it in string }
+    } == true
+}
 
 private val gmsCoreManifestPatch = resourcePatch {
     execute {
@@ -154,15 +190,35 @@ val gmsCoreSupportPatch = bytecodePatch(
     dependsOn(gmsCoreManifestPatch)
 
     execute {
-        // Skip the Play Services availability checks. Both are missing from apps that obfuscate
-        // or do not include them.
-        GooglePlayUtilityFingerprint.methodOrNull?.addInstructions(
-            0,
-            """
-                const/4 v0, 0x0
-                return v0
-            """,
-        )
+        // Skip the Play Services availability checks, which reject MicroG-RE
+        // because it is not signed by Google.
+        val checkClassTypes = mutableListOf<String>()
+        classDefForEach { classDef ->
+            if (classDef.methods.any { it.isAvailabilityCheck() }) checkClassTypes.add(classDef.type)
+        }
+
+        val availabilityChecks = checkClassTypes.flatMap { type ->
+            mutableClassDefBy(type).methods.filter { it.isAvailabilityCheck() }
+        } + listOfNotNull(GooglePlayUtilityFingerprint.methodOrNull)
+
+        availabilityChecks.distinct().forEach {
+            it.addInstructions(
+                0,
+                """
+                    const/4 v0, 0x0
+                    return v0
+                """,
+            )
+        }
+
+        if (availabilityChecks.isEmpty()) {
+            Logger.getLogger("GmsCore support").warning(
+                "Could not find the Google Play Services availability check. " +
+                        "The app may report that Google Play Services is missing.",
+            )
+        }
+
+        // Missing from apps that obfuscate or do not include it.
         ServiceCheckFingerprint.methodOrNull?.addInstructions(0, "return-void")
 
         // Collect first, because classes cannot be made mutable while iterating over them.
