@@ -1,11 +1,12 @@
-package app.morphe.patches.all.misc.spoof
+package app.morphe.patches.ltlk.spoof
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.Option
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patches.all.misc.inputApk
-import app.morphe.patches.all.misc.originalCertificate
+import app.morphe.patches.ltlk.inputApk
+import app.morphe.patches.ltlk.ltlkCompatibility
+import app.morphe.patches.ltlk.originalCertificate
 import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
@@ -124,6 +125,7 @@ val spoofOriginalAppPatch = bytecodePatch(
         required = true,
     )
 
+    compatibleWith(ltlkCompatibility)
     dependsOn(spoofResourcePatch)
     extendWith("extensions/all/spoof.mpe")
 

@@ -1,4 +1,4 @@
-package app.morphe.patches.all.misc
+package app.morphe.patches.ltlk
 
 import app.morphe.patcher.apk.ApkSignatureScheme
 import app.morphe.patcher.patch.PatchException

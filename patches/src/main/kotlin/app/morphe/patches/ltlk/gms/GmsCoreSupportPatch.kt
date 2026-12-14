@@ -8,9 +8,10 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
 
-package app.morphe.patches.all.misc.gms
+package app.morphe.patches.ltlk.gms
 
-import app.morphe.patches.all.misc.originalCertificate
+import app.morphe.patches.ltlk.originalCertificate
+import app.morphe.patches.ltlk.ltlkCompatibility
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
@@ -34,7 +35,7 @@ private const val GMS_CORE_PACKAGE_NAME = "$VENDOR.android.gms"
 /**
  * MicroG-RE and the other MicroG variants the app may need to see.
  */
-private val MICROG_PACKAGE_NAMES = listOf(
+internal val MICROG_PACKAGE_NAMES = listOf(
     GMS_CORE_PACKAGE_NAME,
     "com.mgoogle.android.gms",
     "org.microg.gms",
@@ -183,10 +184,10 @@ private val gmsCoreManifestPatch = resourcePatch {
 val gmsCoreSupportPatch = bytecodePatch(
     name = "GmsCore support",
     description = "Allows the app to use MicroG-RE instead of Google Play Services, so Google " +
-            "services can keep working with the re-signed app. Requires MicroG-RE to be installed. " +
-            "Does not work with all apps.",
+            "services can keep working with the re-signed app. Requires MicroG-RE to be installed.",
     default = false,
 ) {
+    compatibleWith(ltlkCompatibility)
     dependsOn(gmsCoreManifestPatch)
 
     execute {

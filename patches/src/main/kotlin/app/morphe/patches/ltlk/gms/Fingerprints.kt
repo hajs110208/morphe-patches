@@ -8,7 +8,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
 
-package app.morphe.patches.all.misc.gms
+package app.morphe.patches.ltlk.gms
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.string
