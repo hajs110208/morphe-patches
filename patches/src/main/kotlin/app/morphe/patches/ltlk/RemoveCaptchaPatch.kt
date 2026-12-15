@@ -6,7 +6,7 @@ import app.morphe.patcher.patch.bytecodePatch
 @Suppress("unused")
 val removeCaptchaPatch = bytecodePatch(
     name = "Remove captcha",
-    description = "Removes the pattern captcha shown on the ending screen.",
+    description = "Removes the pattern captcha shown on the ending screen, including its loading delay.",
     default = true,
 ) {
     compatibleWith(ltlkCompatibility)
@@ -20,5 +20,10 @@ val removeCaptchaPatch = bytecodePatch(
                 const-string p1, ""
             """,
         )
+
+        // Where the captcha used to appear the app showed a loading overlay (BaseBindingActivity.J0)
+        // and waited for patternCaptchaSet to return the pattern image. Nothing is shown with the
+        // captcha removed, so skip the request and the loading overlay.
+        EndingRequestCaptchaPatternFingerprint.method.addInstructions(0, "return-void")
     }
 }

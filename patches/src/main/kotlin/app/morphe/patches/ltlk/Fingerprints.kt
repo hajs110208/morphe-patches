@@ -76,3 +76,11 @@ internal object CaptchaPatternKeySetterFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Ljava/lang/String;"),
 )
+
+/** EndingSuperFragment.j4() - shows the loading overlay and requests a new captcha pattern from the server. */
+internal object EndingRequestCaptchaPatternFingerprint : Fingerprint(
+    definingClass = ENDING_FRAGMENT,
+    name = "j4",
+    returnType = "V",
+    parameters = listOf(),
+)
