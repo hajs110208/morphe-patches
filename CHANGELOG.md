@@ -1,3 +1,9 @@
+## [0.5.0-dev.2](https://github.com/hajs110208/morphe-patches/compare/v0.5.0-dev.1...v0.5.0-dev.2) (2026-12-15)
+
+### ✨ New Features
+
+* **ltlk:** skip captcha loading overlay in remove captcha patch ([0ec369b](https://github.com/hajs110208/morphe-patches/commit/0ec369b3bc05c0e659a9094451b515d4a5536ecd))
+
 ## [0.5.0-dev.1](https://github.com/hajs110208/morphe-patches/compare/v0.4.0...v0.5.0-dev.1) (2026-12-15)
 
 ### ✨ New Features

@@ -35,7 +35,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v0.5.0-dev.1](https://github.com/hajs110208/morphe-patches/releases/tag/v0.5.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;15 patches total
+> **[v0.5.0-dev.2](https://github.com/hajs110208/morphe-patches/releases/tag/v0.5.0-dev.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;15 patches total
 <details open>
 <summary>📦 Minecraft&nbsp;&nbsp;•&nbsp;&nbsp;7 patches</summary>
 <br>
@@ -62,7 +62,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [GmsCore support](#gmscore-support) | Allows the app to use MicroG-RE instead of Google Play Services, so Google services can keep working with the re-signed app. Requires MicroG-RE to be installed. |  |
 | [Hide box making text](#hide-box-making-text) | Hides the "상자 만드는 중" text that is shown every few boxes. The touch-lock overlay is kept so the box flow behaves as before. |  |
 | [Remove ads](#remove-ads) | Removes the ending screen banner / medium ads, ad boxes and the reward ad requirement. |  |
-| [Remove captcha](#remove-captcha) | Removes the pattern captcha shown on the ending screen. |  |
+| [Remove captcha](#remove-captcha) | Removes the pattern captcha shown on the ending screen, including its loading delay. |  |
 | [Remove license check](#remove-license-check) | Removes the Play Integrity based pairip license check done on app start. |  |
 | [Remove package detection](#remove-package-detection) | Stops the app from detecting installed auto clicker / macro apps. |  |
 | [Spoof original signature and checksum](#spoof-original-signature-and-checksum) | Makes the app see the signature and APK file it had before patching. Does not defeat native or server side integrity checks. | • Spoof checksum<br>• Original APK |
