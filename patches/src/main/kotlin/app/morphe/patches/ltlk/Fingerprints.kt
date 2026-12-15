@@ -68,3 +68,11 @@ internal object AutoClickerInstalledFingerprint : Fingerprint(
     returnType = "Z",
     parameters = listOf("Landroid/content/Context;"),
 )
+
+/** he.j.X(String) - stores the captcha pattern key sent by the server (he.j.C() reads it back). */
+internal object CaptchaPatternKeySetterFingerprint : Fingerprint(
+    definingClass = "Lhe/j;",
+    name = "X",
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;"),
+)
