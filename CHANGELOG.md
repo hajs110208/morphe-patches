@@ -1,3 +1,9 @@
+## [0.5.0-dev.1](https://github.com/hajs110208/morphe-patches/compare/v0.4.0...v0.5.0-dev.1) (2026-12-15)
+
+### ✨ New Features
+
+* **ltlk:** add remove captcha patch ([d9c106a](https://github.com/hajs110208/morphe-patches/commit/d9c106aedba2cbcf2ff789df49946776f1063d19))
+
 ## [0.4.0](https://github.com/hajs110208/morphe-patches/compare/v0.3.0...v0.4.0) (2026-12-14)
 
 ### 🐛 Bug Fixes
